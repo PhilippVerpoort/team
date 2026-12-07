@@ -111,7 +111,8 @@ def net_intermediates(
                         warn(
                             f"Term of intermediate flow '{flow}' is kept, "
                             "because it is not present on all sides: "
-                            + in_ + suffix
+                            + in_
+                            + suffix
                         )
                         continue
                     _scale(results[producer], out + suffix, share)

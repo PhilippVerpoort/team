@@ -214,8 +214,8 @@ def calc_LCOX_pc(
         it, no terms are removed.
     show_intermediates : bool, optional
         Whether to keep the terms of intermediate flows that cancel between
-        processes (prices and GHG pricing of direct emissions). By default False. Only relevant with
-        `process_chain`.
+        processes (prices and GHG pricing of direct emissions). By default
+        False. Only relevant with `process_chain`.
     **kwargs
         Keyword arguments for `calc_LCOX`.
 
@@ -282,7 +282,11 @@ def calc_LCOX_pc(
             ("GHG Pricing|{flow}|Direct", "GHG Pricing|{flow}|Direct"),
         )
         net_intermediates(
-            results, data, process_chain, pat, prefix_scale,
+            results,
+            data,
+            process_chain,
+            pat,
+            prefix_scale,
             one_sided_in=(
                 "GHG Pricing|{flow}|Supply Chain",
                 "GHG Pricing|{flow}|Credit|Input",

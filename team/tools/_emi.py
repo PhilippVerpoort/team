@@ -9,7 +9,7 @@ from ._netting import net_intermediates
 
 
 def _parse_factor(var: str) -> tuple[str, str, str | None, str | None] | None:
-    """Split an emission-factor name into flow, category, direction, species."""
+    """Split a factor name into flow, category, direction, and species."""
     if not var.startswith("Emission Factor|"):
         return None
     m = match(
@@ -73,9 +73,7 @@ def calc_emissions(
         for var in data
         if (m := match(r"^(Input|Output)\|(.*)$", var))
     ]
-    factors = {
-        parsed: var for var in data if (parsed := _parse_factor(var))
-    }
+    factors = {parsed: var for var in data if (parsed := _parse_factor(var))}
 
     # A flow may not have both an aggregated and a species-wise factor.
     for flow, category, direction, species in factors:
@@ -91,9 +89,7 @@ def calc_emissions(
 
     # Species for which a total is reported.
     reported = {
-        m[1]
-        for var in data
-        if (m := match(r"^GHG Emissions\|([^|]+)$", var))
+        m[1] for var in data if (m := match(r"^GHG Emissions\|([^|]+)$", var))
     }
 
     ret = {}
@@ -344,7 +340,11 @@ def calc_GHGI_pc(
     if process_chain is not None:
         # Terms that count only where a flow enters or leaves the chain.
         net_intermediates(
-            results, data, process_chain, pat, prefix_scale,
+            results,
+            data,
+            process_chain,
+            pat,
+            prefix_scale,
             one_sided_in=("{flow}|Supply Chain", "{flow}|Credit|Input"),
             one_sided_out=("{flow}|End-of-Life", "{flow}|Credit|Output"),
             paired=()
