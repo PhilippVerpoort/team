@@ -5,6 +5,8 @@ from warnings import warn
 import pandas as pd
 from cet_units import Q, ureg
 
+from ._netting import net_intermediates
+
 
 @ureg.wraps(ureg.dimensionless / ureg.year, (ureg.dimensionless, ureg.year))
 def annuity_factor(ir: Q, bl: Q) -> Q:
@@ -188,6 +190,8 @@ def calc_LCOX_pc(
     name: str | None = None,
     reference: str | None = None,
     pat: Callable | None = None,
+    process_chain=None,
+    show_intermediates: bool = False,
     **kwargs,
 ):
     """Calculate levelised costs of a product/service for a process chain.
@@ -205,6 +209,13 @@ def calc_LCOX_pc(
     pat : Callable, optional
         Pattern for finding the respective process parameters in the data.
         By default, the pattern `Tech|{process}` will be assumed.
+    process_chain : ProcessChain, optional
+        The process chain, from which intermediate flows are known. Without
+        it, no terms are removed.
+    show_intermediates : bool, optional
+        Whether to keep the terms of intermediate flows that cancel between
+        processes (prices and GHG pricing of direct emissions). By default
+        False. Only relevant with `process_chain`.
     **kwargs
         Keyword arguments for `calc_LCOX`.
 
@@ -249,7 +260,7 @@ def calc_LCOX_pc(
 
     # Loop over processes and determine LCOX. Rescale according to computed
     # scalings. Divide by functional unit if specified. Then return.
-    ret = {}
+    results = {}
     for proc in processes:
         prefix_tech = pat(proc=proc)
         ret_proc = calc_LCOX(
@@ -258,13 +269,40 @@ def calc_LCOX_pc(
         )
         factor = data[prefix_scale + proc]
         if fu is not None:
-            factor /= fu
+            factor = factor / fu
+        results[proc] = {
+            var_name.removeprefix("LCOX|"): var_value * factor
+            for var_name, var_value in ret_proc.items()
+        }
+
+    if process_chain is not None:
+        # GHG pricing follows the rules of the emissions it is based on.
+        paired = (
+            ("Output Revenue|{flow}", "Input Cost|{flow}"),
+            ("GHG Pricing|{flow}|Direct", "GHG Pricing|{flow}|Direct"),
+        )
+        net_intermediates(
+            results,
+            data,
+            process_chain,
+            pat,
+            prefix_scale,
+            one_sided_in=(
+                "GHG Pricing|{flow}|Supply Chain",
+                "GHG Pricing|{flow}|Credit|Input",
+            ),
+            one_sided_out=(
+                "GHG Pricing|{flow}|End-of-Life",
+                "GHG Pricing|{flow}|Credit|Output",
+            ),
+            paired=() if show_intermediates else paired,
+        )
+
+    ret = {}
+    for proc, terms in results.items():
         if name is not None:
             prefix_new = f"LCOX|{name}|{proc}|"
         else:
             prefix_new = f"LCOX|{proc}|"
-        ret |= {
-            (prefix_new + var_name.removeprefix("LCOX|")): var_value * factor
-            for var_name, var_value in ret_proc.items()
-        }
+        ret |= {(prefix_new + c): value for c, value in terms.items()}
     return ret
