@@ -13,9 +13,9 @@ hide:
 # TEAM: Techno-economic assessment and manipulation framework
 
 [![DOI](https://zenodo.org/badge/1019168442.svg)](https://doi.org/10.5281/zenodo.20802604)
-[![Licence: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/PhilippVerpoort/team/blob/main/LICENSE.md)
-[![Documentation Status](https://img.shields.io/badge/docs-online-blue)](https://philippverpoort.github.io/team/latest/)
-[![CI](https://github.com/PhilippVerpoort/team/actions/workflows/ci.yml/badge.svg)](https://github.com/PhilippVerpoort/team/actions/workflows/ci.yml)
+[![Licence: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/pik-piam/team/blob/main/LICENSE.md)
+[![Documentation Status](https://img.shields.io/badge/docs-online-blue)](https://pik-piam.github.io/team/latest/)
+[![CI](https://github.com/pik-piam/team/actions/workflows/ci.yml/badge.svg)](https://github.com/pik-piam/team/actions/workflows/ci.yml)
 [![Code style: Ruff](https://img.shields.io/badge/Code%20Style-Ruff-109cf5?logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
 ![Python versions](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 
@@ -60,8 +60,8 @@ TEAM is a framework for performing techno-economic assessments in the context of
 ## How to cite
 
 * To cite a release (recommended), please refer to a specific version archived on Zenodo (which will soon be made available).
-* To cite a specific commit, please refer to the citation information in [`CITATION.cff`](https://github.com/PhilippVerpoort/posted/blob/main/CITATION.cff) and include the commit hash.
+* To cite a specific commit, please refer to the citation information in [`CITATION.cff`](https://github.com/pik-piam/posted/blob/main/CITATION.cff) and include the commit hash.
 
 ## Licence
 
-The software in this repository is licensed under an  [MIT Licence](https://github.com/PhilippVerpoort/posted/blob/main/LICENSE.md).
+The software in this repository is licensed under an  [MIT Licence](https://github.com/pik-piam/posted/blob/main/LICENSE.md).
