@@ -43,8 +43,8 @@ docs = [
 ]
 
 [tool.uv.sources]
-cet-units = { git = "https://github.com/PhilippVerpoort/cet-units.git", rev = "v0.2.0" }
-posted = { git = "https://github.com/PhilippVerpoort/posted.git", rev = "v0.5.1" }
+cet-units = { git = "https://github.com/pik-piam/cet-units.git", rev = "v0.2.0" }
+posted = { git = "https://github.com/pik-piam/posted.git", rev = "v0.5.1" }
 
 [build-system]
 requires = ["setuptools>=68"]

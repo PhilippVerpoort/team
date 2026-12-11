@@ -1,7 +1,7 @@
 [![DOI](https://zenodo.org/badge/1019168442.svg)](https://doi.org/10.5281/zenodo.20802604)
 [![Licence: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
-[![Documentation Status](https://img.shields.io/badge/docs-online-blue)](https://philippverpoort.github.io/team/latest/)
-[![CI](https://github.com/PhilippVerpoort/team/actions/workflows/ci.yml/badge.svg)](https://github.com/PhilippVerpoort/team/actions/workflows/ci.yml)
+[![Documentation Status](https://img.shields.io/badge/docs-online-blue)](https://pik-piam.github.io/team/latest/)
+[![CI](https://github.com/pik-piam/team/actions/workflows/ci.yml/badge.svg)](https://github.com/pik-piam/team/actions/workflows/ci.yml)
 [![Code style: Ruff](https://img.shields.io/badge/Code%20Style-Ruff-109cf5?logo=ruff&logoColor=white)](https://github.com/astral-sh/ruff)
 ![Python versions](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 
@@ -13,20 +13,20 @@ TEAM stands for **Techno-Economic Assessment and Manipulation** framework. It is
 
 TEAM is a framework for performing techno-economic assessments in the context of energy and climate-mitigation studies.
 
-For more help, please consult the [documentation](https://philippverpoort.github.io/team/latest).
+For more help, please consult the [documentation](https://pik-piam.github.io/team/latest).
 
 ## Installation
 
 You can install TEAM via `pip` directly from GitHub:
 
 ```bash
-pip install git+https://github.com/PhilippVerpoort/team.git
+pip install git+https://github.com/pik-piam/team.git
 ````
 
 Or clone and install locally:
 
 ```bash
-git clone https://github.com/PhilippVerpoort/team.git
+git clone https://github.com/pik-piam/team.git
 cd team
 pip install .
 ```
